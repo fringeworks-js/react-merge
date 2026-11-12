@@ -113,6 +113,30 @@ describe('mergeObject', () => {
     expect(result).toEqual({ a: 21, b: 2, c: 39 });
   });
 
+  test('condition: StringComparison and array', () => {
+    const result = mergeObject<any, any>(
+      [{ onClick: 1, onChange: 2, a: 3, b: 4, c: 5 }],
+      [
+        {
+          condition: { startsWith: 'on', endsWith: 'Change' },
+          strategy: () => 'comparison',
+        },
+        { condition: ['a', /^b$/], strategy: () => 'array' },
+      ],
+      { excludeUnmatched: true },
+    );
+    expect(result).toEqual({ onChange: 'comparison', a: 'array', b: 'array' });
+  });
+
+  test('condition: RegExp with the g flag gives the same result every time', () => {
+    const result = mergeObject<any, any>(
+      [{ a: 1, ab: 2, abc: 3 }],
+      [{ condition: /a/g, strategy: (_current: any, value: any) => value }],
+      { excludeUnmatched: true },
+    );
+    expect(result).toEqual({ a: 1, ab: 2, abc: 3 });
+  });
+
   test('Function replaces the result', () => {
     const received: unknown[] = [];
     const result = mergeObject<any, any>(

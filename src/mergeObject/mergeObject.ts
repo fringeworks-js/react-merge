@@ -1,3 +1,4 @@
+import { createStringMatcher } from '@fringeworks/utils/string/createStringMatcher';
 import { isFunction, isPlainObject } from 'remeda';
 import mergeValue from '../mergeValue';
 import type {
@@ -21,6 +22,10 @@ export default function mergeObject<O, R>(
   options: MergeObjectOptions<R> = {},
 ): R {
   const { initialValue = () => ({}) as R, excludeUnmatched = false } = options;
+  // 条件を判定する関数は、プロパティごとではなく呼び出しごとに1回だけ作る
+  const predicates = strategies.map(({ condition }) =>
+    createKeyPredicate(condition),
+  );
   return mergeValue<O, R>(
     objectList,
     (currentResult, value) => {
@@ -31,6 +36,7 @@ export default function mergeObject<O, R>(
           currentResult,
           value,
           strategies,
+          predicates,
           excludeUnmatched,
         );
       }
@@ -44,14 +50,14 @@ function mergeProperties<R>(
   currentResult: R,
   object: Readonly<Record<string, unknown>>,
   strategies: readonly MergeStrategyItem[],
+  predicates: readonly KeyPredicate[],
   excludeUnmatched: boolean,
 ): R {
   // 初期値や関数の戻り値として渡されたオブジェクトを書き換えないよう、複製してから書き込む
   const result: Record<string, unknown> = { ...(currentResult as object) };
   for (const [key, value] of Object.entries(object)) {
-    const item = strategies.find(({ condition }) =>
-      matchCondition(condition, key, value),
-    );
+    const item =
+      strategies[predicates.findIndex((predicate) => predicate(key, value))];
     if (item) {
       const { initialValue, strategy } = item;
       let currentValue = result[key];
@@ -71,17 +77,23 @@ function mergeProperties<R>(
   return result as R;
 }
 
-function matchCondition(
+type KeyPredicate = (key: string, value: unknown) => boolean;
+
+/**
+ * 条件から、プロパティを処理するかを判定する関数を作る\
+ * 関数以外の条件は、utils の createStringMatcher の規則でキーと比べる
+ */
+function createKeyPredicate(
   condition: MergeCondition | undefined,
-  key: string,
-  value: unknown,
-): boolean {
-  if (!condition) {
-    return true;
+): KeyPredicate {
+  if (condition === undefined) {
+    return () => true;
+  } else if (typeof condition === 'function') {
+    return condition;
   } else if (typeof condition === 'string') {
-    return key === condition;
-  } else if (condition instanceof RegExp) {
-    return condition.test(key);
+    // よく使う完全一致は、createStringMatcher を通さずに比べる
+    return (key) => key === condition;
   }
-  return condition(key, value);
+  const matcher = createStringMatcher(condition);
+  return (key) => matcher(key);
 }

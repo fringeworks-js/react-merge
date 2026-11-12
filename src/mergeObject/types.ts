@@ -1,3 +1,4 @@
+import type { StringComparison } from '@fringeworks/utils/string/createStringMatcher';
 import type { InitialValueFn, MergeValueOptions } from '../mergeValue';
 
 // 引数の位置で使うため、既定値を unknown にすると具体的な型の処理を受け付けなくなる
@@ -9,6 +10,8 @@ export type MergeStrategyItem<V = any, R = any> = {
    *
    * - string: プロパティのキーと完全に合致する場合
    * - RegExp: プロパティのキーが正規表現にマッチする場合
+   * - StringComparison: プロパティのキーが部分一致などの比べ方に合う場合
+   * - 上記の配列: どれかに合う場合（OR）
    * - function: 関数がtrueを返す場合
    */
   condition?: MergeCondition;
@@ -26,10 +29,17 @@ export type MergeStrategyItem<V = any, R = any> = {
 };
 
 /**
+ * マージ要否判定条件のうち、キーと比べるものの1つ（utils の createStringMatcher と同じ規則）
+ */
+export type MergeConditionItem = string | RegExp | StringComparison;
+
+/**
  * マージ要否判定条件
  */
 export type MergeCondition =
-  string | RegExp | ((key: string, value: unknown) => boolean);
+  | MergeConditionItem
+  | readonly MergeConditionItem[]
+  | ((key: string, value: unknown) => boolean);
 
 // 引数の位置で使うため、既定値を unknown にすると具体的な型の処理を受け付けなくなる
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -39,3 +49,7 @@ export type MergeObjectOptions<R = any> = MergeValueOptions<R> & {
    */
   excludeUnmatched?: boolean;
 };
+
+// 文字列の比べ方の型（`MergeConditionItem` の1つ）。
+// 利用者が `@fringeworks/utils` を入れずに使えるよう、ここから export する
+export type { StringComparison } from '@fringeworks/utils/string/createStringMatcher';

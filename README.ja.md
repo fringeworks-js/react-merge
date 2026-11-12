@@ -8,8 +8,6 @@
 
 ```bash
 npm install @fringeworks/react-merge
-# または
-pnpm add @fringeworks/react-merge
 ```
 
 ## 使い方
@@ -124,11 +122,11 @@ mergeObject<O, R>(
 
 `MergeStrategyItem` のプロパティは次のとおりです。
 
-| プロパティ      | 型                                                           | 説明                                                                                                               |
-| --------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `condition?`    | `MergeCondition`                                             | 処理するプロパティの条件。文字列はキーと一致、正規表現はキーにマッチ、関数は `true` を返すもの。省略した場合は全て |
-| `initialValue?` | `R \| () => R`                                               | 結果のプロパティがまだ `undefined` のときに使う値                                                                  |
-| `strategy`      | `(currentValue: R, value: V, key: string) => R \| undefined` | マージ処理。`undefined` を返した場合はプロパティを変更しない                                                       |
+| プロパティ      | 型                                                           | 説明                                                                                                                                                                                                                                                                                                                                |
+| --------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `condition?`    | `MergeCondition`                                             | 処理するプロパティの条件。文字列はキーと一致、正規表現はキーにマッチ、`{ includes, startsWith, endsWith, matches }` はキーが部分一致などに合うもの（複数書くとすべてに合うもの）、これらの配列はどれかに合うもの、関数は `true` を返すもの。省略した場合は全て。関数以外は `@fringeworks/utils` の `createStringMatcher` と同じ規則 |
+| `initialValue?` | `R \| () => R`                                               | 結果のプロパティがまだ `undefined` のときに使う値                                                                                                                                                                                                                                                                                   |
+| `strategy`      | `(currentValue: R, value: V, key: string) => R \| undefined` | マージ処理。`undefined` を返した場合はプロパティを変更しない                                                                                                                                                                                                                                                                        |
 
 ### `mergeProps`
 
@@ -207,27 +205,29 @@ mergeValue(
 
 ### 型
 
-| 型                        | 説明                                   |
-| ------------------------- | -------------------------------------- |
-| `ClassNameValue`          | `mergeClassName` に渡せる値            |
-| `ClassNameArray`          | `ClassNameValue` の配列                |
-| `ClassNameResult`         | `mergeClassName` の結果（`string`）    |
-| `HandlerValue`            | `mergeHandler` に渡せる値              |
-| `HandlerArray`            | `HandlerValue` の配列                  |
-| `HandlerFn`               | ハンドラー                             |
-| `HandlerResult`           | `mergeHandler` でまとめた関数          |
-| `RefValue<T>`             | `mergeRef` に渡せる値                  |
-| `RefArray<T>`             | `RefValue<T>` の配列                   |
-| `RefResult<T>`            | `mergeRef` でまとめた ref callback     |
-| `StyleValue`              | `mergeStyle` に渡せる値                |
-| `StyleArray`              | `StyleValue` の配列                    |
-| `StyleResult`             | `mergeStyle` の結果（`CSSProperties`） |
-| `PropsValue<PROPS, REF>`  | `mergeProps` に渡せる値                |
-| `PropsArray<PROPS, REF>`  | `PropsValue<PROPS, REF>` の配列        |
-| `PropsResult<PROPS, REF>` | `mergeProps` の結果                    |
-| `MergeStrategyItem<V, R>` | `mergeObject` のプロパティごとの処理   |
-| `MergeCondition`          | `MergeStrategyItem` の `condition`     |
-| `MergeObjectOptions<R>`   | `mergeObject` のオプション             |
-| `MergeStrategy<V, R>`     | `mergeValue` のマージ処理              |
-| `MergeValueOptions<R>`    | `mergeValue` のオプション              |
-| `InitialValueFn<R>`       | 初期値を返す関数                       |
+| 型                        | 説明                                                                                          |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `ClassNameValue`          | `mergeClassName` に渡せる値                                                                   |
+| `ClassNameArray`          | `ClassNameValue` の配列                                                                       |
+| `ClassNameResult`         | `mergeClassName` の結果（`string`）                                                           |
+| `HandlerValue`            | `mergeHandler` に渡せる値                                                                     |
+| `HandlerArray`            | `HandlerValue` の配列                                                                         |
+| `HandlerFn`               | ハンドラー                                                                                    |
+| `HandlerResult`           | `mergeHandler` でまとめた関数                                                                 |
+| `RefValue<T>`             | `mergeRef` に渡せる値                                                                         |
+| `RefArray<T>`             | `RefValue<T>` の配列                                                                          |
+| `RefResult<T>`            | `mergeRef` でまとめた ref callback                                                            |
+| `StyleValue`              | `mergeStyle` に渡せる値                                                                       |
+| `StyleArray`              | `StyleValue` の配列                                                                           |
+| `StyleResult`             | `mergeStyle` の結果（`CSSProperties`）                                                        |
+| `PropsValue<PROPS, REF>`  | `mergeProps` に渡せる値                                                                       |
+| `PropsArray<PROPS, REF>`  | `PropsValue<PROPS, REF>` の配列                                                               |
+| `PropsResult<PROPS, REF>` | `mergeProps` の結果                                                                           |
+| `MergeStrategyItem<V, R>` | `mergeObject` のプロパティごとの処理                                                          |
+| `MergeCondition`          | `MergeStrategyItem` の `condition`                                                            |
+| `MergeConditionItem`      | `MergeCondition` のうちキーと比べるもの1つ                                                    |
+| `StringComparison`        | 文字列の比べ方 `{ includes?, startsWith?, endsWith?, matches? }`（`@fringeworks/utils` の型） |
+| `MergeObjectOptions<R>`   | `mergeObject` のオプション                                                                    |
+| `MergeStrategy<V, R>`     | `mergeValue` のマージ処理                                                                     |
+| `MergeValueOptions<R>`    | `mergeValue` のオプション                                                                     |
+| `InitialValueFn<R>`       | 初期値を返す関数                                                                              |
