@@ -1,4 +1,8 @@
-import type { InitialValueFn, MergeStrategy, MergeValueOptions } from './types';
+import type {
+  InitialValueFunction,
+  MergeStrategy,
+  MergeValueOptions,
+} from './types';
 
 /**
  * 値のマージを行う汎用的な関数\
@@ -12,7 +16,7 @@ import type { InitialValueFn, MergeStrategy, MergeValueOptions } from './types';
 export default function mergeValue<V, R>(
   valueList: readonly V[],
   strategy: MergeStrategy<V, R>,
-  options: MergeValueOptions<R> & { initialValue: R | InitialValueFn<R> },
+  options: MergeValueOptions<R> & { initialValue: R | InitialValueFunction<R> },
 ): R;
 export default function mergeValue<V, R>(
   valueList: readonly V[],
@@ -28,7 +32,7 @@ export default function mergeValue<V, R>(
   // initialValue を省略した場合は undefined から始める
   const currentResult =
     typeof initialValue === 'function'
-      ? (initialValue as InitialValueFn<R>)()
+      ? (initialValue as InitialValueFunction<R>)()
       : initialValue;
   return mergeList(currentResult, valueList, strategy);
 }

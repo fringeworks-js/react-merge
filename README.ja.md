@@ -88,7 +88,7 @@ mergeClassName('a b', (current) => current.replace('a', '')); // ' b'
 ### `mergeHandler`
 
 ```ts
-mergeHandler(...handlerList: HandlerValue[]): HandlerResult | undefined
+mergeHandler(...handlerList: HandlerValue[]): HandlerFunction | undefined
 ```
 
 ハンドラーを、渡した順に呼び出す1つの関数にまとめます。まとめた関数は、最後のハンドラーの戻り値を返します。ハンドラーが1つだけの場合はそのハンドラーをそのまま返し、1つも無い場合は `undefined` を返します。
@@ -131,7 +131,7 @@ mergeObject<O, R>(
 ### `mergeProps`
 
 ```ts
-mergeProps<PROPS, REF>(...propsList: PropsValue<PROPS, REF>[]): PropsResult<PROPS, REF>
+mergeProps<PROPS, REF>(...propsList: PropsValue<PROPS, REF>[]): MergePropsResult<PROPS, REF>
 ```
 
 React のプロパティをマージします。`PROPS` にはプロパティの型、`REF` には `ref` で受け取る値の型を指定します。各要素は `PROPS` の一部だけを持っていて構いません（必須のプロパティがそろっているかは確認しません）。
@@ -205,29 +205,25 @@ mergeValue(
 
 ### 型
 
-| 型                        | 説明                                                                                          |
-| ------------------------- | --------------------------------------------------------------------------------------------- |
-| `ClassNameValue`          | `mergeClassName` に渡せる値                                                                   |
-| `ClassNameArray`          | `ClassNameValue` の配列                                                                       |
-| `ClassNameResult`         | `mergeClassName` の結果（`string`）                                                           |
-| `HandlerValue`            | `mergeHandler` に渡せる値                                                                     |
-| `HandlerArray`            | `HandlerValue` の配列                                                                         |
-| `HandlerFn`               | ハンドラー                                                                                    |
-| `HandlerResult`           | `mergeHandler` でまとめた関数                                                                 |
-| `RefValue<T>`             | `mergeRef` に渡せる値                                                                         |
-| `RefArray<T>`             | `RefValue<T>` の配列                                                                          |
-| `RefResult<T>`            | `mergeRef` でまとめた ref callback                                                            |
-| `StyleValue`              | `mergeStyle` に渡せる値                                                                       |
-| `StyleArray`              | `StyleValue` の配列                                                                           |
-| `StyleResult`             | `mergeStyle` の結果（`CSSProperties`）                                                        |
-| `PropsValue<PROPS, REF>`  | `mergeProps` に渡せる値                                                                       |
-| `PropsArray<PROPS, REF>`  | `PropsValue<PROPS, REF>` の配列                                                               |
-| `PropsResult<PROPS, REF>` | `mergeProps` の結果                                                                           |
-| `MergeStrategyItem<V, R>` | `mergeObject` のプロパティごとの処理                                                          |
-| `MergeCondition`          | `MergeStrategyItem` の `condition`                                                            |
-| `MergeConditionItem`      | `MergeCondition` のうちキーと比べるもの1つ                                                    |
-| `StringComparison`        | 文字列の比べ方 `{ includes?, startsWith?, endsWith?, matches? }`（`@fringeworks/utils` の型） |
-| `MergeObjectOptions<R>`   | `mergeObject` のオプション                                                                    |
-| `MergeStrategy<V, R>`     | `mergeValue` のマージ処理                                                                     |
-| `MergeValueOptions<R>`    | `mergeValue` のオプション                                                                     |
-| `InitialValueFn<R>`       | 初期値を返す関数                                                                              |
+| 型                             | 説明                                                                                          |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| `ClassNameValue`               | `mergeClassName` に渡せる値                                                                   |
+| `ClassNameArray`               | `ClassNameValue` の配列                                                                       |
+| `HandlerValue`                 | `mergeHandler` に渡せる値                                                                     |
+| `HandlerArray`                 | `HandlerValue` の配列                                                                         |
+| `HandlerFunction`              | ハンドラー。`mergeHandler` でまとめた関数もこの型                                             |
+| `RefValue<T>`                  | `mergeRef` に渡せる値                                                                         |
+| `RefArray<T>`                  | `RefValue<T>` の配列                                                                          |
+| `StyleValue`                   | `mergeStyle` に渡せる値                                                                       |
+| `StyleArray`                   | `StyleValue` の配列                                                                           |
+| `PropsValue<PROPS, REF>`       | `mergeProps` に渡せる値                                                                       |
+| `PropsArray<PROPS, REF>`       | `PropsValue<PROPS, REF>` の配列                                                               |
+| `MergePropsResult<PROPS, REF>` | `mergeProps` の結果                                                                           |
+| `MergeStrategyItem<V, R>`      | `mergeObject` のプロパティごとの処理                                                          |
+| `MergeCondition`               | `MergeStrategyItem` の `condition`                                                            |
+| `MergeConditionItem`           | `MergeCondition` のうちキーと比べるもの1つ                                                    |
+| `StringComparison`             | 文字列の比べ方 `{ includes?, startsWith?, endsWith?, matches? }`（`@fringeworks/utils` の型） |
+| `MergeObjectOptions<R>`        | `mergeObject` のオプション                                                                    |
+| `MergeStrategy<V, R>`          | `mergeValue` のマージ処理                                                                     |
+| `MergeValueOptions<R>`         | `mergeValue` のオプション                                                                     |
+| `InitialValueFunction<R>`      | 初期値を返す関数                                                                              |

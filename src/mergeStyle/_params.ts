@@ -1,11 +1,12 @@
 import { assignDefined } from '@fringeworks/utils/object/assignDefined';
+import type { CSSProperties } from 'react';
 import { isFunction, isPlainObject } from 'remeda';
-import type { StyleResult, StyleValue } from './types';
+import type { StyleValue } from './types';
 
 export function styleStrategy(
-  currentResult: StyleResult | undefined,
+  currentResult: CSSProperties | undefined,
   value: StyleValue,
-): StyleResult | undefined {
+): CSSProperties | undefined {
   if (isFunction(value)) {
     // 関数の場合は、戻り値で結果を置き換える
     return value(currentResult ?? {});
@@ -16,6 +17,6 @@ export function styleStrategy(
   return undefined;
 }
 
-export function styleInitialValue(): StyleResult {
+export function styleInitialValue(): CSSProperties {
   return {};
 }

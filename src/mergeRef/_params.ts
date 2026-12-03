@@ -1,12 +1,12 @@
 import setRefCurrent from '@fringeworks/react-utils/utils/setRefCurrent';
 import type { RefCallback, RefObject } from 'react';
 import { isFunction, isPlainObject } from 'remeda';
-import type { RefResult, RefValue } from './types';
+import type { RefValue } from './types';
 
 export function refStrategy<T>(
-  currentResult: RefResult<T> | undefined,
+  currentResult: RefCallback<T> | undefined,
   value: RefValue<T>,
-): RefResult<T> | undefined {
+): RefCallback<T> | undefined {
   if (!isRef(value)) {
     // 配列は mergeValue が要素ごとにマージし、それ以外の値は無視する
     return undefined;

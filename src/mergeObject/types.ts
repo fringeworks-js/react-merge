@@ -1,5 +1,5 @@
 import type { StringComparison } from '@fringeworks/utils/string/createStringMatcher';
-import type { InitialValueFn, MergeValueOptions } from '../mergeValue';
+import type { InitialValueFunction, MergeValueOptions } from '../mergeValue';
 
 // 引数の位置で使うため、既定値を unknown にすると具体的な型の処理を受け付けなくなる
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -19,7 +19,7 @@ export type MergeStrategyItem<V = any, R = any> = {
   /**
    * 結果にまだ値が無い（undefined の）ときに使う初期値
    */
-  initialValue?: R | InitialValueFn<R>;
+  initialValue?: R | InitialValueFunction<R>;
 
   /**
    * マージ処理\

@@ -1,6 +1,6 @@
 import mergeValue from '../mergeValue';
 import { handlerStrategy } from './_params';
-import type { HandlerResult, HandlerValue } from './types';
+import type { HandlerFunction, HandlerValue } from './types';
 
 /**
  * ハンドラーのマージを行う関数
@@ -9,6 +9,9 @@ import type { HandlerResult, HandlerValue } from './types';
  */
 export default function mergeHandler(
   ...handlerList: HandlerValue[]
-): HandlerResult | undefined {
-  return mergeValue<HandlerValue, HandlerResult>(handlerList, handlerStrategy);
+): HandlerFunction | undefined {
+  return mergeValue<HandlerValue, HandlerFunction>(
+    handlerList,
+    handlerStrategy,
+  );
 }

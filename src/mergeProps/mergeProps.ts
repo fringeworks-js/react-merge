@@ -5,7 +5,7 @@ import mergeObject from '../mergeObject';
 import { refStrategy } from '../mergeRef/_params';
 import { styleStrategy } from '../mergeStyle/_params';
 import mergeValue, { type MergeStrategy } from '../mergeValue';
-import type { PropsResult, PropsValue } from './types';
+import type { MergePropsResult, PropsValue } from './types';
 
 const handlerKeyRegexp = /^on[A-Z]/;
 
@@ -16,8 +16,8 @@ const handlerKeyRegexp = /^on[A-Z]/;
  */
 export default function mergeProps<PROPS, REF>(
   ...propsList: PropsValue<PROPS, REF>[]
-): PropsResult<PROPS, REF> {
-  return mergeObject<PropsValue<PROPS, REF>, PropsResult<PROPS, REF>>(
+): MergePropsResult<PROPS, REF> {
+  return mergeObject<PropsValue<PROPS, REF>, MergePropsResult<PROPS, REF>>(
     propsList,
     [
       {
@@ -44,7 +44,7 @@ export default function mergeProps<PROPS, REF>(
     ],
     {
       // 初期値は空オブジェクト
-      initialValue: () => ({}) as PropsResult<PROPS, REF>,
+      initialValue: () => ({}) as MergePropsResult<PROPS, REF>,
     },
   );
 }

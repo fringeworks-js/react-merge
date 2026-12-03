@@ -1,10 +1,10 @@
 import { isFunction } from 'remeda';
-import type { HandlerResult, HandlerValue } from './types';
+import type { HandlerFunction, HandlerValue } from './types';
 
 export function handlerStrategy(
-  currentResult: HandlerResult | undefined,
+  currentResult: HandlerFunction | undefined,
   value: HandlerValue,
-): HandlerResult | undefined {
+): HandlerFunction | undefined {
   if (!isFunction(value)) {
     // 配列は mergeValue が要素ごとにマージし、それ以外の値は無視する
     return undefined;

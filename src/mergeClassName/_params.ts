@@ -1,11 +1,11 @@
 import clsx from 'clsx';
 import { isFunction, isString } from 'remeda';
-import type { ClassNameResult, ClassNameValue } from './types';
+import type { ClassNameValue } from './types';
 
 export function classNameStrategy(
-  currentResult: ClassNameResult | undefined,
+  currentResult: string | undefined,
   value: ClassNameValue,
-): ClassNameResult | undefined {
+): string | undefined {
   if (isFunction(value)) {
     // 関数の場合は、戻り値で結果を置き換える
     return value(currentResult ?? '');

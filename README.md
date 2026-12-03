@@ -88,7 +88,7 @@ mergeClassName('a b', (current) => current.replace('a', '')); // ' b'
 ### `mergeHandler`
 
 ```ts
-mergeHandler(...handlerList: HandlerValue[]): HandlerResult | undefined
+mergeHandler(...handlerList: HandlerValue[]): HandlerFunction | undefined
 ```
 
 Combines handlers into one function that calls them in the given order. The combined function returns the return value of the last handler. When there is only one handler, it is returned as is; when there are none, `undefined` is returned.
@@ -131,7 +131,7 @@ The properties of `MergeStrategyItem` are as follows.
 ### `mergeProps`
 
 ```ts
-mergeProps<PROPS, REF>(...propsList: PropsValue<PROPS, REF>[]): PropsResult<PROPS, REF>
+mergeProps<PROPS, REF>(...propsList: PropsValue<PROPS, REF>[]): MergePropsResult<PROPS, REF>
 ```
 
 Merges React properties. `PROPS` is the type of the properties, and `REF` is the type of the value received by `ref`. Each item may contain only part of `PROPS` (whether the required properties are all present is not checked).
@@ -205,29 +205,25 @@ mergeValue(
 
 ### Types
 
-| Type                      | Description                                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `ClassNameValue`          | Values accepted by `mergeClassName`                                                                        |
-| `ClassNameArray`          | Array of `ClassNameValue`                                                                                  |
-| `ClassNameResult`         | Result of `mergeClassName` (`string`)                                                                      |
-| `HandlerValue`            | Values accepted by `mergeHandler`                                                                          |
-| `HandlerArray`            | Array of `HandlerValue`                                                                                    |
-| `HandlerFn`               | Handler                                                                                                    |
-| `HandlerResult`           | Function combined by `mergeHandler`                                                                        |
-| `RefValue<T>`             | Values accepted by `mergeRef`                                                                              |
-| `RefArray<T>`             | Array of `RefValue<T>`                                                                                     |
-| `RefResult<T>`            | Ref callback combined by `mergeRef`                                                                        |
-| `StyleValue`              | Values accepted by `mergeStyle`                                                                            |
-| `StyleArray`              | Array of `StyleValue`                                                                                      |
-| `StyleResult`             | Result of `mergeStyle` (`CSSProperties`)                                                                   |
-| `PropsValue<PROPS, REF>`  | Values accepted by `mergeProps`                                                                            |
-| `PropsArray<PROPS, REF>`  | Array of `PropsValue<PROPS, REF>`                                                                          |
-| `PropsResult<PROPS, REF>` | Result of `mergeProps`                                                                                     |
-| `MergeStrategyItem<V, R>` | Per-property strategy of `mergeObject`                                                                     |
-| `MergeCondition`          | `condition` of `MergeStrategyItem`                                                                         |
-| `MergeConditionItem`      | One condition in `MergeCondition` compared with the key                                                    |
-| `StringComparison`        | How to compare strings, `{ includes?, startsWith?, endsWith?, matches? }` (a type of `@fringeworks/utils`) |
-| `MergeObjectOptions<R>`   | Options of `mergeObject`                                                                                   |
-| `MergeStrategy<V, R>`     | Merge strategy of `mergeValue`                                                                             |
-| `MergeValueOptions<R>`    | Options of `mergeValue`                                                                                    |
-| `InitialValueFn<R>`       | Function that returns the initial value                                                                    |
+| Type                           | Description                                                                                                |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `ClassNameValue`               | Values accepted by `mergeClassName`                                                                        |
+| `ClassNameArray`               | Array of `ClassNameValue`                                                                                  |
+| `HandlerValue`                 | Values accepted by `mergeHandler`                                                                          |
+| `HandlerArray`                 | Array of `HandlerValue`                                                                                    |
+| `HandlerFunction`              | Handler. The function combined by `mergeHandler` also has this type                                        |
+| `RefValue<T>`                  | Values accepted by `mergeRef`                                                                              |
+| `RefArray<T>`                  | Array of `RefValue<T>`                                                                                     |
+| `StyleValue`                   | Values accepted by `mergeStyle`                                                                            |
+| `StyleArray`                   | Array of `StyleValue`                                                                                      |
+| `PropsValue<PROPS, REF>`       | Values accepted by `mergeProps`                                                                            |
+| `PropsArray<PROPS, REF>`       | Array of `PropsValue<PROPS, REF>`                                                                          |
+| `MergePropsResult<PROPS, REF>` | Result of `mergeProps`                                                                                     |
+| `MergeStrategyItem<V, R>`      | Per-property strategy of `mergeObject`                                                                     |
+| `MergeCondition`               | `condition` of `MergeStrategyItem`                                                                         |
+| `MergeConditionItem`           | One condition in `MergeCondition` compared with the key                                                    |
+| `StringComparison`             | How to compare strings, `{ includes?, startsWith?, endsWith?, matches? }` (a type of `@fringeworks/utils`) |
+| `MergeObjectOptions<R>`        | Options of `mergeObject`                                                                                   |
+| `MergeStrategy<V, R>`          | Merge strategy of `mergeValue`                                                                             |
+| `MergeValueOptions<R>`         | Options of `mergeValue`                                                                                    |
+| `InitialValueFunction<R>`      | Function that returns the initial value                                                                    |

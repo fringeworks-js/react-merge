@@ -6,7 +6,9 @@ import type { StyleValue } from '../mergeStyle';
 export type PropsValue<PROPS, REF> =
   | PropsArray<PROPS, REF>
   | Props<PROPS, REF>
-  | ((currentResult: PropsResult<PROPS, REF>) => PropsResult<PROPS, REF>)
+  | ((
+      currentResult: MergePropsResult<PROPS, REF>,
+    ) => MergePropsResult<PROPS, REF>)
   | boolean
   | null
   | undefined;
@@ -17,7 +19,7 @@ export type PropsArray<PROPS, REF> = Array<PropsValue<PROPS, REF>>;
  * マージした結果\
  * 渡したプロパティに PROPS の必須のプロパティがそろっているかは確認しない
  */
-export type PropsResult<PROPS, REF> = PROPS & {
+export type MergePropsResult<PROPS, REF> = PROPS & {
   ref?: Ref<REF>;
   className?: string;
   style?: CSSProperties;

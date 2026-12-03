@@ -1,6 +1,7 @@
+import type { RefCallback } from 'react';
 import mergeValue from '../mergeValue';
 import { refStrategy } from './_params';
-import type { RefResult, RefValue } from './types';
+import type { RefValue } from './types';
 
 /**
  * refのマージを行う関数
@@ -9,6 +10,6 @@ import type { RefResult, RefValue } from './types';
  */
 export default function mergeRef<T>(
   ...refList: RefValue<T>[]
-): RefResult<T> | undefined {
-  return mergeValue<RefValue<T>, RefResult<T>>(refList, refStrategy<T>);
+): RefCallback<T> | undefined {
+  return mergeValue<RefValue<T>, RefCallback<T>>(refList, refStrategy<T>);
 }

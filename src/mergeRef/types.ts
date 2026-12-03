@@ -9,5 +9,3 @@ export type RefValue<T> =
   | undefined;
 
 export type RefArray<T> = Array<RefValue<T>>;
-
-export type RefResult<T> = RefCallback<T>;

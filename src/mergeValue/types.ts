@@ -20,7 +20,7 @@ export type MergeValueOptions<R = any> = {
    * 初期値\
    * 関数を渡した場合は、呼び出した結果を初期値にする（結果が関数の場合は、関数を返す関数を渡す）
    */
-  initialValue?: R | InitialValueFn<R>;
+  initialValue?: R | InitialValueFunction<R>;
 };
 
 /**
@@ -28,4 +28,4 @@ export type MergeValueOptions<R = any> = {
  */
 // 引数の位置で使うため、既定値を unknown にすると具体的な型の処理を受け付けなくなる
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type InitialValueFn<R = any> = () => R;
+export type InitialValueFunction<R = any> = () => R;
